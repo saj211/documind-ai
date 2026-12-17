@@ -1,4 +1,3 @@
-
 from pathlib import Path
 
 from core.pdf_reader import extract_pdf_pages
@@ -27,11 +26,7 @@ def prepare_document(pdf_path: str | Path) -> dict:
     }
 
 
-def answer_question(
-    question: str,
-    document: dict,
-    top_k: int = 3
-) -> dict:
+def answer_question(question: str,document: dict,top_k: int = 3) -> dict:
 
     if not question.strip():
         raise ValueError("Question cannot be empty")
