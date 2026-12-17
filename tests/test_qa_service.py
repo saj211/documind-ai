@@ -63,8 +63,11 @@ def test_answer_question(
         "document_vectors": None
     }
 
-    result = answer_question("Explain Python.", document)
-
+    with patch(
+        "core.qa_service.has_sufficient_evidence",
+        return_value=True
+    ):
+     result = answer_question("Explain Python.", document)
     assert result["answer"] == "Python is a programming language."
 
     assert result["sources"][0]["page"] == 5

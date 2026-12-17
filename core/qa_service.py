@@ -1,5 +1,5 @@
 from pathlib import Path
-
+from core.evidence_checker import has_sufficient_evidence
 from core.pdf_reader import extract_pdf_pages
 from core.text_processor import chunk_pages
 from core.retriever import build_index, search_chunks
@@ -40,6 +40,16 @@ def answer_question(question: str,document: dict,top_k: int = 3) -> dict:
         top_k=top_k
     )
 
+    if not has_sufficient_evidence(question, retrieved_chunks):
+
+        return {
+            "answer": (
+                "I couldn't find sufficient evidence "
+                "to answer this question from the PDF."
+            ),
+            "sources": []
+        }
+
     if not retrieved_chunks:
         return {
             "answer": "I couldn't find relevant information in the document.",
@@ -54,6 +64,17 @@ def answer_question(question: str,document: dict,top_k: int = 3) -> dict:
 
     # 3. Generate answer
     answer = generate_answer(messages)
+    # in case of insufficient evidence in the document
+    if "INSUFFICIENT_EVIDENCE" in answer.upper():
+
+        return {
+            "answer": (
+                "I couldn't find sufficient evidence "
+                "to answer this question from the PDF."
+            ),
+            "sources": []
+        }
+
 
     # 4. Preserve source information
     sources = [

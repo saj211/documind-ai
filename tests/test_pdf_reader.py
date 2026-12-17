@@ -1,4 +1,4 @@
-import fitz
+import pymupdf
 import pytest
 
 from core.pdf_reader import extract_pdf_pages
@@ -9,7 +9,7 @@ def test_extract_pdf_pages(tmp_path):
     pdf_path = tmp_path / "sample.pdf"
 
     # Create a temporary PDF
-    doc = fitz.open()
+    doc = pymupdf.open()
     page = doc.new_page()
 
     page.insert_text(

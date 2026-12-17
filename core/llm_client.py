@@ -43,13 +43,15 @@ def generate_answer(messages: list[dict[str, str]]) -> str:
         return answer
 
 
-messages = [
-                {
-                        "role": "user",
-                        "content": "explain python function in two sentences"
-                }
-        ]
+if __name__ == "__main__":
 
-print(generate_answer(messages))
+    messages = [
+        {
+            "role": "user",
+            "content": "Explain Python functions."
+        }
+    ]
+
+    print(generate_answer(messages))
      
 

@@ -1,5 +1,5 @@
 from pathlib import Path
-import fitz
+import pymupdf
 
 
 def extract_pdf_pages(pdf_path: str | Path) -> list[dict[str, int | str]]:
@@ -22,7 +22,7 @@ def extract_pdf_pages(pdf_path: str | Path) -> list[dict[str, int | str]]:
 
     try:
         # 3. Open the PDF
-        with fitz.open(str(path)) as pdf:
+        with pymupdf.open(str(path)) as pdf:
 
             if pdf.needs_pass:
                 raise ValueError(
@@ -41,7 +41,7 @@ def extract_pdf_pages(pdf_path: str | Path) -> list[dict[str, int | str]]:
                     "text": text
                 })
 
-    except fitz.FileDataError as exc:
+    except pymupdf.FileDataError as exc:
         raise ValueError(
             "The PDF file is corrupted or invalid."
         ) from exc
